@@ -3,15 +3,52 @@ const path = require('path');
 const fs = require('fs');
 
 // -------------------------------------------------------------------
+// Linux: в некоторых дистрибутивах (Ubuntu 24.04+) включён AppArmor,
+// который блокирует sandbox Electron. Для внутреннего офлайн-приложения
+// это не критично — отключаем, чтобы приложение просто запускалось.
+// -------------------------------------------------------------------
+if (process.platform === 'linux') {
+    app.commandLine.appendSwitch('no-sandbox');
+    app.commandLine.appendSwitch('disable-gpu-sandbox');
+}
+
+// -------------------------------------------------------------------
 // Поиск общего data/data.json
-// Порядок: режим разработки -> папка рядом с исполняемым файлом (вверх по дереву)
-//          -> resources -> userData (запасной вариант)
+// Порядок:
+//   1) режим разработки (npm start)
+//   2) рядом с AppImage / portable exe (там лежит папка data/)
+//   3) вверх по дереву от исполняемого файла
+//   4) resources (внутри сборки)
+//   5) userData (запасной вариант)
 // -------------------------------------------------------------------
 function findDataFile() {
     const candidates = [];
 
     if (!app.isPackaged) {
         candidates.push(path.join(__dirname, '..', 'data', 'data.json'));
+    }
+
+    // Linux AppImage: process.execPath указывает внутрь смонтированного образа,
+    // а реальная папка с файлом — рядом с .AppImage
+    if (process.env.APPIMAGE) {
+        let dir = path.dirname(process.env.APPIMAGE);
+        for (let i = 0; i < 6; i++) {
+            candidates.push(path.join(dir, 'data', 'data.json'));
+            const parent = path.dirname(dir);
+            if (parent === dir) break;
+            dir = parent;
+        }
+    }
+
+    // Windows portable (electron-builder)
+    if (process.env.PORTABLE_EXECUTABLE_DIR) {
+        let dir = process.env.PORTABLE_EXECUTABLE_DIR;
+        for (let i = 0; i < 6; i++) {
+            candidates.push(path.join(dir, 'data', 'data.json'));
+            const parent = path.dirname(dir);
+            if (parent === dir) break;
+            dir = parent;
+        }
     }
 
     // идём вверх от exe: .../mac/App.app/Contents/MacOS/App -> .../mac -> .../release
@@ -94,7 +131,6 @@ function createWindow() {
     win.setMenuBarVisibility(false);
     win.loadFile(path.join(__dirname, '..', 'index.html'));
 
-    // внешние ссылки — в системный браузер
     win.webContents.setWindowOpenHandler(({ url }) => {
         shell.openExternal(url);
         return { action: 'deny' };
