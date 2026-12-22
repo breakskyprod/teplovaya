@@ -50,10 +50,14 @@
       ]
     },
     "linux": {
+      "category": "Utility",
       "target": [
-        { "target": "dir", "arch": ["x64"] }
+        { "target": "AppImage", "arch": ["x64", "arm64"] },
+        { "target": "tar.gz", "arch": ["x64", "arm64"] },
+        { "target": "deb", "arch": ["x64", "arm64"] }
       ],
-      "category": "Utility"
+      "desktop": { ... },
+      "maintainer": "Тепловая карта <noreply@udmurtia.local>"
     }
   }
 }
