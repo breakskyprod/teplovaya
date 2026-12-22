@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Админка | Тепловая карта</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="gradient-bg"></div>
+
+<div id="app" class="app locked">
+    <div class="fixed-menu">
+        <a class="menu-link" href="index.html">← На главную</a>
+        <a class="menu-link" href="admin.html">Админка</a>
+    </div>
+
+    <div class="admin-wrap">
+        <div class="admin-card">
+            <div class="admin-title">Внесение данных</div>
+            <div class="admin-row">
+                <span class="admin-label">Год:</span>
+                <select class="admin-select" id="adminYear"></select>
+                <span class="admin-label">Добавить год:</span>
+                <input class="admin-input" id="newYear" type="number" placeholder="2027" min="2020" max="2100" style="width:110px" />
+                <button class="admin-btn ghost" id="addYearBtn">Создать</button>
+            </div>
+            <div class="admin-row">
+                <span class="admin-label">Территория:</span>
+                <select class="admin-select" id="adminDistrict"></select>
+            </div>
+            <div class="admin-table-wrap">
+                <table class="admin-table" id="adminTable">
+                    <thead>
+                    <tr id="adminHead"></tr>
+                    </thead>
+                    <tbody id="adminBody"></tbody>
+                </table>
+            </div>
+            <div class="admin-row" style="margin-top:18px">
+                <button class="admin-btn" id="saveBtn">Сохранить</button>
+                <span class="admin-status" id="adminStatus"></span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="auth-overlay" id="authOverlay">
+    <form class="auth-card" id="authForm">
+        <div class="auth-title">Админка</div>
+        <div class="auth-subtitle">Введите пароль администратора</div>
+        <input class="auth-input" id="authPass" type="password" placeholder="Пароль" autocomplete="current-password" />
+        <div class="auth-error" id="authError"></div>
+        <button class="auth-btn" type="submit">Войти</button>
+    </form>
+</div>
+
+<script src="js/config.js"></script>
+<script src="js/store.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>

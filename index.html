@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Тепловая карта | Деструктивное поведение молодежи в Удмуртии</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="gradient-bg"></div>
+
+<div id="app" class="app locked">
+
+<div class="fixed-menu">
+    <a class="menu-link" onclick="window.scrollTo({ top: 0, behavior: 'smooth' });">Главная</a>
+    <a class="menu-link" onclick="document.getElementById('indicators-section').scrollIntoView({ behavior: 'smooth' });">Показатели</a>
+    <a class="menu-link" onclick="document.getElementById('linechart-section').scrollIntoView({ behavior: 'smooth' });">График динамики</a>
+    <a class="menu-link" onclick="document.getElementById('heatmap-section').scrollIntoView({ behavior: 'smooth' });">Тепловая карта</a>
+    <a class="menu-link menu-link-admin" href="admin.html">...</a>
+</div>
+
+<div class="main-container">
+    <div class="hero-section">
+        <div class="heatmap-main-title">Тепловая карта</div>
+        <div class="heatmap-subtitle">деструктивного поведения молодежи в Удмуртской Республике</div>
+        <div class="heatmap-description">
+            Интерактивная карта визуализирует распространённость форм деструктивного поведения среди молодежи по муниципальным образованиям Удмуртии. 
+            Нажимайте на столбцы в блоке «Показатели», чтобы выбрать нужные тематики. График и карта будут автоматически перестраиваться. 
+            Нажмите на район карты, чтобы увидеть детализацию по выбранным темам.
+        </div>
+    </div>
+
+    <!-- Блок с гистограммой (Фильтр) -->
+    <section id="indicators-section" class="section">
+        <div class="section-title">Показатели (кликните для выбора тем)</div>
+                <div class="year-selector" id="yearSelector">
+            <span class="year-selector-label">Год:</span>
+            <div class="year-track" id="yearTrack"></div>
+            <span class="compare-hint" id="compareHint"></span>
+        </div>
+        <div class="month-carousel-wrapper">
+            <div class="month-carousel">
+                <div class="month-carousel-mask">
+                    <div class="month-track" id="chartMonthTrack">
+                        <div class="month-chip" data-month="jan">Январь</div>
+                        <div class="month-chip" data-month="feb">Февраль</div>
+                        <div class="month-chip" data-month="march">Март</div>
+                        <div class="month-chip" data-month="april">Апрель</div>
+                        <div class="month-chip" data-month="may">Май</div>
+                        <div class="month-chip" data-month="june">Июнь</div>
+                        <div class="month-chip" data-month="first">Первое полугодие</div>
+                        <div class="month-chip" data-month="july">Июль</div>
+                        <div class="month-chip" data-month="august">Август</div>
+                        <div class="month-chip" data-month="september">Сентябрь</div>
+                        <div class="month-chip" data-month="october">Октябрь</div>
+                        <div class="month-chip" data-month="november">Ноябрь</div>
+                        <div class="month-chip" data-month="december">Декабрь</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="compare-legend" id="compareLegend"><span class="cl-item"><i class="cl-swatch cl-cur"></i>выбранный год</span><span class="cl-item"><i class="cl-swatch cl-prev"></i>АППГ</span></div>
+        <div class="chart" id="chart">
+            <div class="bar-wrapper" data-theme="0"><div class="bar-pair"><div class="bar-col"><div class="bar-value" id="value1">0</div><div class="bar bar-1" id="bar1" style="height:0"></div></div><div class="bar-col bar-col-prev"><div class="bar-value bar-value-prev" id="prevValue1">0</div><div class="bar bar-1 bar-prev" id="prevBar1" style="height:0"></div></div></div><div class="bar-label">Терроризм/экстремизм</div></div>
+            <div class="bar-wrapper" data-theme="1"><div class="bar-pair"><div class="bar-col"><div class="bar-value" id="value2">0</div><div class="bar bar-2" id="bar2" style="height:0"></div></div><div class="bar-col bar-col-prev"><div class="bar-value bar-value-prev" id="prevValue2">0</div><div class="bar bar-2 bar-prev" id="prevBar2" style="height:0"></div></div></div><div class="bar-label">Беспризорность/правонарушения</div></div>
+            <div class="bar-wrapper" data-theme="2"><div class="bar-pair"><div class="bar-col"><div class="bar-value" id="value3">0</div><div class="bar bar-3" id="bar3" style="height:0"></div></div><div class="bar-col bar-col-prev"><div class="bar-value bar-value-prev" id="prevValue3">0</div><div class="bar bar-3 bar-prev" id="prevBar3" style="height:0"></div></div></div><div class="bar-label">Суицидальное поведение</div></div>
+            <div class="bar-wrapper" data-theme="3"><div class="bar-pair"><div class="bar-col"><div class="bar-value" id="value4">0</div><div class="bar bar-4" id="bar4" style="height:0"></div></div><div class="bar-col bar-col-prev"><div class="bar-value bar-value-prev" id="prevValue4">0</div><div class="bar bar-4 bar-prev" id="prevBar4" style="height:0"></div></div></div><div class="bar-label">Психоактивные вещества</div></div>
+            <div class="bar-wrapper" data-theme="4"><div class="bar-pair"><div class="bar-col"><div class="bar-value" id="value5">0</div><div class="bar bar-5" id="bar5" style="height:0"></div></div><div class="bar-col bar-col-prev"><div class="bar-value bar-value-prev" id="prevValue5">0</div><div class="bar bar-5 bar-prev" id="prevBar5" style="height:0"></div></div></div><div class="bar-label">Сфера кибербезопасности</div></div>
+        </div>
+    </section>
+
+    <!-- БЛОК: ЛИНЕЙНЫЙ ГРАФИК -->
+    <section id="linechart-section" class="section line-chart-section">
+        <div class="section-title">Динамика по выбранным темам</div>
+        <div class="chart-legend" id="dynamicLegend">
+            <!-- Легенда собирается скриптом -->
+        </div>
+        <div class="line-chart-container">
+            <canvas id="lineChartCanvas" width="900" height="400"></canvas>
+        </div>
+    </section>
+
+    <!-- Блок с тепловой картой -->
+    <section id="heatmap-section" class="section">
+        <div class="month-carousel-wrapper">
+            <div class="month-carousel">
+                <div class="month-carousel-mask">
+                    <div class="month-track" id="heatmapMonthTrack">
+                        <div class="month-chip" data-month="jan">Январь</div>
+                        <div class="month-chip" data-month="feb">Февраль</div>
+                        <div class="month-chip" data-month="march">Март</div>
+                        <div class="month-chip" data-month="april">Апрель</div>
+                        <div class="month-chip" data-month="may">Май</div>
+                        <div class="month-chip" data-month="june">Июнь</div>
+                        <div class="month-chip" data-month="first">Первое полугодие</div>
+                        <div class="month-chip" data-month="july">Июль</div>
+                        <div class="month-chip" data-month="august">Август</div>
+                        <div class="month-chip" data-month="september">Сентябрь</div>
+                        <div class="month-chip" data-month="october">Октябрь</div>
+                        <div class="month-chip" data-month="november">Ноябрь</div>
+                        <div class="month-chip" data-month="december">Декабрь</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="heatmap-container" id="heatmapContainer">
+            <div class="map-wrapper" id="mapWrapper"></div>
+            <div class="legend">
+                <div class="legend-item"><div class="legend-color" style="background: #2ecc71;"></div> Низкий (0–3)</div>
+                <div class="legend-item"><div class="legend-color" style="background: #f1c40f;"></div> Средний (4–6)</div>
+                <div class="legend-item"><div class="legend-color" style="background: #e74c3c;"></div> Высокий (7 и более)</div>
+            </div>
+        </div>
+    </section>
+
+    <div class="bottom-menu" id="bottomMenu">
+        <span class="copyright">© БУ УР "Центр профилактической работы с молодежью", 2026</span>
+        <a class="bottom-link" onclick="window.scrollTo({ top: 0, behavior: 'smooth' });">Наверх</a>
+    </div>
+</div>
+
+<button class="back-button" id="backButton">← Вернуться к карте Удмуртии</button>
+</div>
+
+<div class="auth-overlay" id="authOverlay">
+    <form class="auth-card" id="authForm">
+        <div class="auth-title">Тепловая карта</div>
+        <div class="auth-subtitle">Доступ ограничен</div>
+        <input class="auth-input" id="authUser" type="text" placeholder="Логин" autocomplete="username" />
+        <input class="auth-input" id="authPass" type="password" placeholder="Пароль" autocomplete="current-password" />
+        <div class="auth-error" id="authError"></div>
+        <button class="auth-btn" type="submit">Войти</button>
+    </form>
+</div>
+
+<script src="js/config.js"></script>
+<script src="js/store.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/maps.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
