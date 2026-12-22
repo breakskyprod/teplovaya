@@ -1,36 +1,77 @@
-name: Build and Release
+name: build
 
 on:
   push:
     branches: [ main ]
-    tags: [ 'v*' ]
+  workflow_dispatch:
 
 jobs:
   build:
     strategy:
       fail-fast: false
       matrix:
-        os: [ macos-latest, windows-latest, ubuntu-latest ]
+        include:
+          - os: ubuntu-latest
+            platform: linux
+          - os: windows-latest
+            platform: win
+          - os: macos-latest
+            platform: mac
+
     runs-on: ${{ matrix.os }}
 
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
 
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
+      - uses: actions/setup-node@v4
         with:
           node-version: 20
-          cache: ''
 
-      - name: Install dependencies
-        run: npm install
+      - name: Установить зависимости
+        run: npm ci || npm install
 
-      - name: Build Electron app
-        run: npx electron-builder --publish never
+      - name: Собрать (Linux)
+        if: matrix.platform == 'linux'
+        run: npx electron-builder --linux --publish never
 
-      - name: Upload artifacts
+      - name: Собрать (Windows)
+        if: matrix.platform == 'win'
+        run: npx electron-builder --win --publish never
+
+      - name: Собрать (macOS)
+        if: matrix.platform == 'mac'
+        run: npx electron-builder --mac --publish never
+
+      - name: Загрузить артефакты
         uses: actions/upload-artifact@v4
         with:
-          name: dist-${{ matrix.os }}
+          name: build-${{ matrix.platform }}
           path: dist/
+          if-no-files-found: error
+
+  release-zip:
+    needs: build
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+
+      - name: Собрать релизный архив
+        run: |
+          set -e
+          mkdir -p release/mac release/win release/linux
+          cp -r data release/data
+          cp -r artifacts/build-mac/* release/mac/ 2>/dev/null || true
+          cp -r artifacts/build-win/* release/win/ 2>/dev/null || true
+          cp -r artifacts/build-linux/* release/linux/ 2>/dev/null || true
+          cd release && zip -qr ../teplovaya-karta-release.zip .
+
+      - name: Загрузить релизный архив
+        uses: actions/upload-artifact@v4
+        with:
+          name: teplovaya-karta-release
+          path: teplovaya-karta-release.zip
